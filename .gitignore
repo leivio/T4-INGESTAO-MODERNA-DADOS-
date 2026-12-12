@@ -1,0 +1,38 @@
+# ─────────────────────────────────────────────────────────────
+# CREDENCIAIS — nunca versionar (perda automática de pontos)
+# ─────────────────────────────────────────────────────────────
+.env
+.env.*
+.databrickscfg
+*.pem
+*.key
+secrets.json
+config/*.local.yaml
+config/*.local.json
+config/*.secret.*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# Spark / Delta local
+spark-warehouse/
+metastore_db/
+derby.log
+_checkpoint/
+
+# SO
+.DS_Store
+Thumbs.db
+desktop.ini
