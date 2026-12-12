@@ -1,0 +1,7 @@
+_ingestion_id,collection,load_type,watermark_inicial,watermark_final,qtd_lida_origem,qtd_gravada_destino,qtd_source_id_nulo,qtd_source_id_duplicado,start_time,end_time,duracao_seg,status,mensagem_erro
+bba4ede1-4d20-4821-b27d-0adf4da9239f,movies,full,,,23539,23539,0,0,2026-12-12 13:48:52.016114,2026-12-12 13:49:05.333735,13.32,SUCCESS,
+bba4ede1-4d20-4821-b27d-0adf4da9239f,comments,incremental,,2026-08-31T05:45:50.889000,50320,50320,0,0,2026-12-12 13:49:07.073573,2026-12-12 13:49:38.589555,31.52,SUCCESS,
+bba4ede1-4d20-4821-b27d-0adf4da9239f,users,full,,,185,185,0,0,2026-12-12 13:49:40.262093,2026-12-12 13:49:42.851670,2.59,SUCCESS,
+bba4ede1-4d20-4821-b27d-0adf4da9239f,theaters,full,,,1564,1564,0,0,2026-12-12 13:49:44.226332,2026-12-12 13:49:46.846866,2.62,SUCCESS,
+bba4ede1-4d20-4821-b27d-0adf4da9239f,sessions,full,,,1,1,0,0,2026-12-12 13:49:48.260704,2026-12-12 13:49:50.733254,2.47,SUCCESS,
+bba4ede1-4d20-4821-b27d-0adf4da9239f,embedded_movies,full,,,1500,1500,0,0,2026-12-12 13:49:52.122335,2026-12-12 13:49:55.023089,2.9,SUCCESS,
