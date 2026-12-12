@@ -98,5 +98,5 @@ Ninguém precisa re-decidir isso. Se discordar, leve ao grupo antes de mudar.
 1. Cada um na sua branch (`feat/extracao`, `feat/bronze`, `feat/controle`, `feat/silver-docs`), PR para a `main`.
 2. **Nunca "Squash and merge".** O squash atribui tudo a quem clicou no botão e apaga o histórico individual que a nota exige. Use *merge commit* ou *rebase and merge*.
 3. Antes de cada push, confira que não vazou credencial:
-   `git log -p upstream/main..HEAD | grep -iE "mongodb\+srv|password|secret|token"`
+   `git log -p upstream/main..HEAD | grep "^+" | grep -nE "://[^/ ]*:[^@ ]*@"`
 4. Arquivos compartilhados (`config/`, `README.md`): dono é **P3**. Os outros pedem a alteração.

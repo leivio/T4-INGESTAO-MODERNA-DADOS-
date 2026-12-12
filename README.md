@@ -69,12 +69,13 @@ MongoDB sample_mflix  →  Landing (JSONL no Volume)  →  Bronze (Delta)  →  
 **Credenciais:** a URI do MongoDB vive em um Databricks Secret Scope, criado por
 um notebook separado do projeto. Nenhuma credencial é versionada.
 
-Verificação antes de cada push — note que o comando é restrito aos commits do
-grupo, já que o histórico herdado do upstream contém credenciais de exemplo do
-professor:
+Verificação antes de cada push. O comando procura o *formato* de uma connection
+string com senha embutida (`usuario:senha@host`), olhando só as linhas que o
+grupo adicionou — buscar pela palavra "password" devolve dezenas de falsos
+positivos vindos da própria documentação e do histórico herdado do professor:
 
 ```bash
-git log -p upstream/main..HEAD | grep -iE "mongodb\+srv|password|secret|token"
+git log -p upstream/main..HEAD | grep "^+" | grep -nE "://[^/ ]*:[^@ ]*@"
 ```
 
 ---
