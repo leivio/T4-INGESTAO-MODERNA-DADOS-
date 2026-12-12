@@ -1,0 +1,17 @@
+{
+  "pipeline": {
+    "database": "sample_mflix",
+    "secret_scope": "conn-db",
+    "secret_key": "cnn-mongodb-sampleflix",
+    "catalogo": "meucatalogo",
+    "batch_size": 5000
+  },
+  "collections": [
+    {"collection": "movies",          "modo_carga": "full",        "campo_watermark": null,   "projecao": null,                  "destino": "meucatalogo.bronze.movies"},
+    {"collection": "comments",        "modo_carga": "incremental", "campo_watermark": "date", "projecao": null,                  "destino": "meucatalogo.bronze.comments"},
+    {"collection": "users",           "modo_carga": "full",        "campo_watermark": null,   "projecao": {"password": 0},       "destino": "meucatalogo.bronze.users"},
+    {"collection": "theaters",        "modo_carga": "full",        "campo_watermark": null,   "projecao": null,                  "destino": "meucatalogo.bronze.theaters"},
+    {"collection": "sessions",        "modo_carga": "full",        "campo_watermark": null,   "projecao": {"jwt": 0},            "destino": "meucatalogo.bronze.sessions"},
+    {"collection": "embedded_movies", "modo_carga": "full",        "campo_watermark": null,   "projecao": {"plot_embedding": 0}, "destino": "meucatalogo.bronze.embedded_movies"}
+  ]
+}
