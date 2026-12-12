@@ -33,13 +33,6 @@ Os CSVs foram gerados pela função `salvar_evidencia` do notebook `notebooks/01
   (`_id`: `6b1d57ad72f2822a5f05867c`, `6b1d57ad72f2822a5f05867d`, `6b1d57ad72f2822a5f05867e`).
 - `comments`: 3 lidos, 3 gravados, `status = SUCCESS`.
 
-## Conferência final
-
-`execucao_03_conferencia.png`
-
-- Os 3 `_id` inseridos estão em `bronze.comments`, com o `_ingestion_id` da execução 3 e `_load_type = incremental`.
-- `bronze.comments`: 50.323 linhas, 50.323 `_source_id` distintos → **0 duplicados**.
-- MongoDB: 50.323 documentos em `comments` → **origem e destino batem**.
 
 ## Observação
 
