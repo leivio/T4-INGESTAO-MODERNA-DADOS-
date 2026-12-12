@@ -4,7 +4,8 @@
     "secret_scope": "conn-db",
     "secret_key": "cnn-mongodb-sampleflix",
     "catalogo": "meucatalogo",
-    "batch_size": 5000
+    "batch_size": 5000,
+    "limiar_divergencia_pct": 0
   },
   "collections": [
     {"collection": "movies",          "modo_carga": "full",        "campo_watermark": null,   "projecao": null,                  "destino": "meucatalogo.bronze.movies"},
