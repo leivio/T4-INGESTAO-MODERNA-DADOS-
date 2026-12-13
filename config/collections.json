@@ -1,0 +1,119 @@
+
+{
+  "collections": [
+    {
+      "collection": "movies",
+      "modo_carga": "full",
+      "campo_watermark": null,
+      "destino": "bronze.sample_mflix.movies",
+      "projection": {},
+      "partitions": 2,
+      "contract": {
+        "required": {
+          "_id": "id"
+        },
+        "optional": {
+          "title": "string",
+          "cast": "array",
+          "genres": "array",
+          "imdb": "object",
+          "tomatoes": "object"
+        }
+      }
+    },
+    {
+      "collection": "comments",
+      "modo_carga": "incremental",
+      "campo_watermark": "date",
+      "destino": "bronze.sample_mflix.comments",
+      "projection": {},
+      "partitions": 2,
+      "contract": {
+        "required": {
+          "_id": "id",
+          "date": "datetime"
+        },
+        "optional": {
+          "movie_id": "id",
+          "name": "string",
+          "email": "string",
+          "text": "string"
+        }
+      }
+    },
+    {
+      "collection": "users",
+      "modo_carga": "full",
+      "campo_watermark": null,
+      "destino": "bronze.sample_mflix.users",
+      "projection": {
+        "password": 0
+      },
+      "partitions": 1,
+      "contract": {
+        "required": {
+          "_id": "id"
+        },
+        "optional": {
+          "name": "string",
+          "email": "string"
+        }
+      }
+    },
+    {
+      "collection": "theaters",
+      "modo_carga": "full",
+      "campo_watermark": null,
+      "destino": "bronze.sample_mflix.theaters",
+      "projection": {},
+      "partitions": 1,
+      "contract": {
+        "required": {
+          "_id": "id"
+        },
+        "optional": {
+          "theaterId": "integer",
+          "location": "object"
+        }
+      }
+    },
+    {
+      "collection": "sessions",
+      "modo_carga": "full",
+      "campo_watermark": null,
+      "destino": "bronze.sample_mflix.sessions",
+      "projection": {
+        "jwt": 0
+      },
+      "partitions": 1,
+      "contract": {
+        "required": {
+          "_id": "id"
+        },
+        "optional": {
+          "user_id": "string"
+        }
+      }
+    },
+    {
+      "collection": "embedded_movies",
+      "modo_carga": "full",
+      "campo_watermark": null,
+      "destino": "bronze.sample_mflix.embedded_movies",
+      "projection": {
+        "plot_embedding": 0
+      },
+      "partitions": 2,
+      "contract": {
+        "required": {
+          "_id": "id"
+        },
+        "optional": {
+          "title": "string",
+          "plot": "string",
+          "genres": "array"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+database: "sample_mflix"
+secret_scope: "conn-db"
+secret_key: "cnn-mongodb-sampleflix"
+control_table: "bronze.sample_mflix.control_ingestion_log"
+staging_volume: "/Volumes/bronze/sample_mflix/staging"
+source_path: "mongodb_atlas"
+batch_size: 500
+max_attempts: 3
+max_divergence: 0

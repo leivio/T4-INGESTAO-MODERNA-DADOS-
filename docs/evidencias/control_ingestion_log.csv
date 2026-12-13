@@ -1,0 +1,9 @@
+_ingestion_id,collection,load_type,watermark_inicial,watermark_final,qtd_lida_origem,qtd_gravada_destino,qtd_destino_acumulada,duracao_seg,status
+e8e1972b-2efe-4932-8860-ce05905ae43a,movies,full,null,null,23539,23539,23539,25.435344,SUCCESS
+e8e1972b-2efe-4932-8860-ce05905ae43a,comments,incremental,null,2026-08-31T05:45:50.889+00:00,50320,50320,50320,14.657529,SUCCESS
+e8e1972b-2efe-4932-8860-ce05905ae43a,users,full,null,null,185,185,185,6.910852,SUCCESS
+e8e1972b-2efe-4932-8860-ce05905ae43a,theaters,full,null,null,1564,1564,1564,6.780862,SUCCESS
+e8e1972b-2efe-4932-8860-ce05905ae43a,sessions,full,null,null,1,1,1,6.440576,SUCCESS
+e8e1972b-2efe-4932-8860-ce05905ae43a,embedded_movies,full,null,null,1500,1500,1500,7.201931,SUCCESS
+c10ad00e-3d15-41c6-9b83-baeda193803e,comments,incremental,2026-08-31T05:45:50.889+00:00,2026-08-31T05:45:50.889+00:00,0,0,50320,7.743057,SUCCESS
+9da3bb6a-fe9e-4d76-8b1a-ace9f2990b09,comments,incremental,2026-08-31T05:45:50.889+00:00,2026-12-12T13:19:13.704+00:00,2,2,50322,7.87184,SUCCESS
