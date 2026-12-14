@@ -1,0 +1,37 @@
+# Configuração do pipeline (R1) — nenhum valor fixo no código.
+# Credenciais NÃO ficam aqui: só o NOME do secret scope/chave (ver notebooks/00_criar_secret).
+
+catalogo:
+  catalog: trabalho_mflix          # catálogo dedicado ao trabalho (não mistura com as tabelas das aulas)
+  landing_schema: landing
+  landing_volume: mflix            # /Volumes/trabalho_mflix/landing/mflix/<colecao>/*.jsonl
+  bronze_schema: bronze
+  control_table: control_ingestion_log
+
+origem:
+  # mongodb -> lê o MongoDB real com pymongo (secret conn-db / cnn-mongodb-sampleflix)
+  # arquivo -> lê o dump Extended JSON do volume. Usado nas evidências porque o workspace trial
+  #            não tem saída para a internet (conexão com o MongoDB: "Network is unreachable").
+  # Também dá para trocar sem editar o arquivo: parâmetro/widget modo_origem dos jobs.
+  modo: arquivo
+  database: sample_mflix
+  secret_scope: conn-db
+  secret_key: cnn-mongodb-sampleflix
+  server_selection_timeout_ms: 15000
+  dump_path: /Volumes/trabalho_mflix/landing/dump_sample_mflix
+  source_path_label_mongodb: mongodb/sample_mflix
+  source_path_label_arquivo: dump/sample_mflix
+
+extracao:
+  batch_size: 5000          # documentos por round-trip do cursor (R2 — batching)
+  docs_por_arquivo: 10000   # tamanho de cada arquivo JSONL na landing (R2 — evita small files)
+  max_retries: 3            # R2 — retry com backoff exponencial
+  backoff_base_seg: 2       # esperas de 2s, 4s, 8s
+
+bronze:
+  max_files_per_trigger: 50 # Auto Loader: arquivos por micro-lote
+
+qualidade:
+  # R8 — divergência acumulada aceitável entre count na origem e _source_id distintos na Bronze.
+  # Acima disso a execução fica PARTIAL. Origem x landing tem limiar 0 (qualquer diferença = FAILED).
+  limiar_divergencia_pct: 1.0

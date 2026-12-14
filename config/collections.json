@@ -1,0 +1,50 @@
+{
+  "colecoes": [
+    {
+      "collection": "movies",
+      "modo_carga": "incremental",
+      "destino": "movies",
+      "campo_watermark": "lastupdated",
+      "tipo_watermark": "string",
+      "projecao_excluir": [],
+      "justificativa": "~23 mil docs grandes (arrays e subdocumentos). Incremental por lastupdated, que é string no formato 'AAAA-MM-DD HH:MM:SS[.fffffffff]' — a ordem alfabética coincide com a cronológica."
+    },
+    {
+      "collection": "comments",
+      "modo_carga": "incremental",
+      "destino": "comments",
+      "campo_watermark": "date",
+      "tipo_watermark": "date",
+      "projecao_excluir": [],
+      "justificativa": "Maior coleção (~50 mil) e a única que cresce continuamente. Campo date é BSON Date: filtro $gt com watermark persistido no control log."
+    },
+    {
+      "collection": "users",
+      "modo_carga": "full",
+      "destino": "users",
+      "projecao_excluir": ["password"],
+      "justificativa": "~185 docs e sem campo de data de alteração. password (hash bcrypt) excluído na projection — obrigatório."
+    },
+    {
+      "collection": "theaters",
+      "modo_carga": "full",
+      "destino": "theaters",
+      "projecao_excluir": [],
+      "justificativa": "~1,5 mil docs, tabela de referência sem campo de alteração."
+    },
+    {
+      "collection": "sessions",
+      "modo_carga": "full",
+      "destino": "sessions",
+      "projecao_excluir": ["jwt"],
+      "justificativa": "Pouquíssimos docs. jwt é token de autenticação: excluído na projection."
+    },
+    {
+      "collection": "embedded_movies",
+      "modo_carga": "full",
+      "destino": "embedded_movies",
+      "projecao_excluir": ["plot_embedding"],
+      "justificativa": "~3,5 mil docs. plot_embedding (vetor de 1536 floats) é excluído: multiplicaria o volume sem valor analítico na Bronze."
+    }
+  ]
+}

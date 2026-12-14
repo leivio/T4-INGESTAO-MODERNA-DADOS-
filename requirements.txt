@@ -1,0 +1,7 @@
+# Execução no Databricks (instalados com %pip nos notebooks)
+pymongo>=4.6
+pyyaml>=6.0
+# Testes locais
+pytest>=8.0
+mongomock>=4.1
+pyspark>=3.5

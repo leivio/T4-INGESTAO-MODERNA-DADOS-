@@ -1,0 +1,48 @@
+{
+  "name": "trabalho_final_ingestao_mflix",
+  "description": "MongoDB sample_mflix -> landing (JSON Lines) -> Bronze (Auto Loader + Delta) -> Silver. Trabalho final Ingestão Moderna de Dados.",
+  "max_concurrent_runs": 1,
+  "parameters": [
+    { "name": "colecoes", "default": "" },
+    { "name": "modo_origem", "default": "" }
+  ],
+  "tasks": [
+    {
+      "task_key": "extracao_landing",
+      "description": "Extrai as coleções do MongoDB (ou do dump) para o volume da landing e registra EXTRACTED no controle",
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/<SEU_EMAIL>/T4-INGESTAO-MODERNA-DADOS-/jobs/ingestion_job",
+        "base_parameters": { "job_run_id": "{{job.run_id}}" },
+        "source": "WORKSPACE"
+      },
+      "max_retries": 0,
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "bronze_autoloader",
+      "description": "Auto Loader landing -> Bronze, reconciliação e status final no control_ingestion_log",
+      "depends_on": [ { "task_key": "extracao_landing" } ],
+      "run_if": "ALL_DONE",
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/<SEU_EMAIL>/T4-INGESTAO-MODERNA-DADOS-/jobs/bronze_job",
+        "source": "WORKSPACE"
+      },
+      "max_retries": 0,
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "silver",
+      "description": "Bônus: Silver de movies e comments a partir da Bronze",
+      "depends_on": [ { "task_key": "bronze_autoloader" } ],
+      "run_if": "ALL_SUCCESS",
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/<SEU_EMAIL>/T4-INGESTAO-MODERNA-DADOS-/notebooks/05_silver_movies",
+        "source": "WORKSPACE"
+      },
+      "max_retries": 0,
+      "timeout_seconds": 3600
+    }
+  ],
+  "email_notifications": { "no_alert_for_skipped_runs": true },
+  "tags": { "projeto": "trabalho_final", "turma": "T4" }
+}
