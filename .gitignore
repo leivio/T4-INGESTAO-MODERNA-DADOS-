@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env
+*.env
+secrets*
+.venv/
+.databricks/
+.idea/
+.vscode/
+.local_lake/
+spark-warehouse/
+metastore_db/
+derby.log

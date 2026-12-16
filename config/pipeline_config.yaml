@@ -1,0 +1,35 @@
+# Configuração da pipeline (R1) — SEM credenciais.
+# A URI do Atlas vem de secret/variável de ambiente (ver notebooks/00_create_secrets.py).
+
+source:
+  type: mongodb_atlas
+  database: sample_mflix
+  secret_scope: conn-db                  # Databricks secret scope
+  secret_key_uri: cnn-mongodb-sampleflix # chave do secret com a URI
+
+target:
+  catalog: main                  # TODO: ajustar ao catálogo do grupo
+  landing_schema: landing
+  landing_volume: mflix
+  bronze_schema: bronze
+  control_table: control_ingestion_log
+  format: delta
+  partition_column: _ingestion_date
+
+resources:                       # R2 — boas práticas de recursos
+  batch_size: 5000
+  max_retries: 5
+  backoff_seconds: 2             # backoff exponencial: 2, 4, 8...
+  output_partitions: 1           # evitar small files
+  use_projection: true
+
+quality:                         # R8 — limiares documentados
+  max_divergence_pct: 0.0        # acima disso => PARTIAL
+  fail_divergence_pct: 1.0       # acima disso => FAILED
+  max_null_key_pct: 0.0
+  max_duplicate_key_pct: 0.0
+
+schema:                          # R7
+  strategy: mergeSchema          # TODO: mergeSchema | raw_json
+  rescue_column: _rescued_data
+  quarantine_table: bronze.quarantine

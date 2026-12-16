@@ -1,0 +1,6 @@
+movies 23539 distintos 23539 nulos 0
+comments 50322 distintos 50322 nulos 0
+users 185 distintos 185 nulos 0
+theaters 1564 distintos 1564 nulos 0
+sessions 1 distintos 1 nulos 0
+embedded_movies 1500 distintos 1500 nulos 0

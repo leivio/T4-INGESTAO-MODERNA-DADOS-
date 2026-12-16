@@ -1,0 +1,18 @@
+87f52508 | movies | incremental | None | 2015-09-17 17:31:50.663000000 | 23539 | 23539 | 0 | 2026-12-12 13:17:07.572048+00:00 | 28.104976 | SUCCESS | None
+87f52508 | comments | incremental | None | 2026-08-31T05:45:50.889000 | 50320 | 50320 | 0 | 2026-12-12 13:17:35.764421+00:00 | 18.173597 | SUCCESS | None
+87f52508 | users | full | None | None | 185 | 185 | 0 | 2026-12-12 13:17:54.001892+00:00 | 0.724518 | SUCCESS | None
+87f52508 | theaters | full | None | None | 1564 | 1564 | 0 | 2026-12-12 13:17:54.792463+00:00 | 1.102483 | SUCCESS | None
+87f52508 | sessions | full | None | None | 1 | 1 | 0 | 2026-12-12 13:17:55.958440+00:00 | 0.390054 | SUCCESS | None
+87f52508 | embedded_movies | full | None | None | 1500 | 1500 | 0 | 2026-12-12 13:17:56.425821+00:00 | 31.679026 | SUCCESS | None
+afc39db3 | movies | incremental | 2015-09-17 17:31:50.663000000 | 2015-09-17 17:31:50.663000000 | 0 | 0 | 0 | 2026-12-12 13:18:34.318295+00:00 | 1.813284 | SUCCESS | None
+afc39db3 | comments | incremental | 2026-08-31T05:45:50.889000 | 2026-08-31T05:45:50.889000 | 0 | 0 | 0 | 2026-12-12 13:18:36.187781+00:00 | 0.361891 | SUCCESS | None
+afc39db3 | users | full | None | None | 185 | 0 | 185 | 2026-12-12 13:18:36.675827+00:00 | 0.554117 | SUCCESS | None
+afc39db3 | theaters | full | None | None | 1564 | 0 | 1564 | 2026-12-12 13:18:37.321386+00:00 | 0.92652 | SUCCESS | None
+afc39db3 | sessions | full | None | None | 1 | 0 | 1 | 2026-12-12 13:18:38.372110+00:00 | 0.330754 | SUCCESS | None
+afc39db3 | embedded_movies | full | None | None | 1500 | 0 | 1500 | 2026-12-12 13:18:38.843296+00:00 | 23.625531 | SUCCESS | None
+ac5332eb | movies | incremental | 2015-09-17 17:31:50.663000000 | 2015-09-17 17:31:50.663000000 | 0 | 0 | 0 | 2026-12-12 13:19:13.450506+00:00 | 1.926549 | SUCCESS | None
+ac5332eb | comments | incremental | 2026-08-31T05:45:50.889000 | 2026-12-12T13:19:13.704000 | 2 | 2 | 0 | 2026-12-12 13:19:15.535271+00:00 | 0.787314 | SUCCESS | None
+ac5332eb | users | full | None | None | 185 | 0 | 185 | 2026-12-12 13:19:16.431458+00:00 | 0.533299 | SUCCESS | None
+ac5332eb | theaters | full | None | None | 1564 | 0 | 1564 | 2026-12-12 13:19:17.095710+00:00 | 1.153745 | SUCCESS | None
+ac5332eb | sessions | full | None | None | 1 | 0 | 1 | 2026-12-12 13:19:18.439480+00:00 | 0.322779 | SUCCESS | None
+ac5332eb | embedded_movies | full | None | None | 1500 | 0 | 1500 | 2026-12-12 13:19:18.934168+00:00 | 24.68414 | SUCCESS | None

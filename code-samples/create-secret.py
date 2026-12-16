@@ -29,7 +29,7 @@ headers = {"Authorization": f"Bearer {token}"}
 payload = {
     "scope": "conn-db",
     "key": "cnn-mongodb-sampleflix",
-    "string_value": "mongodb://root:Aluno%40082026@167.88.45.227:27017/?directConnection=true"
+    "string_value": "<MONGO_URI>"
 }
 
 response = requests.post(f"{instance}/api/2.0/secrets/put", headers=headers, json=payload)

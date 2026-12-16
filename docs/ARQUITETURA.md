@@ -1,5 +1,7 @@
 # Arquitetura — Ingestão sample_mflix
 
+> Implementação real: extração em lotes por `_id` → landing `.jsonl` → Bronze Delta com MERGE idempotente por `(_source_id,_row_hash)` → `control_ingestion_log` (watermark). Diagrama completo no README. Os trechos de Auto Loader abaixo são o modelo original do template (não usado).
+
 > Documente aqui a arquitetura **real** da sua solução.
 > O diagrama abaixo é um ponto de partida — substitua pelo da sua implementação.
 

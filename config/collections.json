@@ -1,0 +1,11 @@
+{
+  "database": "sample_mflix",
+  "collections": [
+    {"collection": "movies",          "modo_carga": "incremental", "campo_watermark": "lastupdated", "tipo_watermark": "string",   "projection": null, "destino": "bronze.movies"},
+    {"collection": "comments",        "modo_carga": "incremental", "campo_watermark": "date",        "tipo_watermark": "datetime", "projection": null, "destino": "bronze.comments"},
+    {"collection": "users",           "modo_carga": "full",        "campo_watermark": null,          "projection": null, "destino": "bronze.users"},
+    {"collection": "theaters",        "modo_carga": "full",        "campo_watermark": null,          "projection": null, "destino": "bronze.theaters"},
+    {"collection": "sessions",        "modo_carga": "full",        "campo_watermark": null,          "projection": null, "destino": "bronze.sessions"},
+    {"collection": "embedded_movies", "modo_carga": "full",        "campo_watermark": null,          "projection": null, "destino": "bronze.embedded_movies", "batch_size": 500}
+  ]
+}
