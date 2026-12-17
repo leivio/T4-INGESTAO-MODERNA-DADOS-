@@ -1,0 +1,7 @@
+collection,load_type,watermark_inicial,watermark_final,qtd_lida_origem,qtd_gravada_destino,status,start_time
+comments,incremental,,2026-12-15T05:37:06.000+00:00,50326,50326,SUCCESS,2026-12-17T03:09:32.069Z
+movies,full,,,23539,23539,SUCCESS,2026-12-17T03:11:46.331Z
+users,full,,,185,185,SUCCESS,2026-12-17T03:12:04.415Z
+theaters,full,,,1564,1564,SUCCESS,2026-12-17T03:12:11.879Z
+sessions,full,,,1,1,SUCCESS,2026-12-17T03:12:19.435Z
+embedded_movies,full,,,1500,1500,SUCCESS,2026-12-17T03:12:27.694Z

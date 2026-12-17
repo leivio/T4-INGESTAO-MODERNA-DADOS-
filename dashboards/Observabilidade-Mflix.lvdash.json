@@ -1,0 +1,488 @@
+{
+  "datasets": [
+    {
+      "name": "resumo",
+      "displayName": "Resumo das execuções",
+      "queryLines": [
+        "SELECT\n",
+        "    coalesce(sum(qtd_lida_origem), 0) AS lidos,\n",
+        "    coalesce(sum(qtd_gravada_destino), 0) AS gravados,\n",
+        "    round(avg(duracao_seg), 2) AS duracao_media_seg,\n",
+        "    round(100.0 * count_if(status = 'FAILED') / nullif(count(*), 0), 2) AS taxa_falha_percentual\n",
+        "FROM mflix.control.control_ingestion_log"
+      ]
+    },
+    {
+      "name": "volume_diario",
+      "displayName": "Volume por dia",
+      "queryLines": [
+        "SELECT\n",
+        "    CAST(CAST(start_time AS DATE) AS STRING) AS dia,\n",
+        "    count(*) AS execucoes,\n",
+        "    coalesce(sum(qtd_lida_origem), 0) AS lidos,\n",
+        "    coalesce(sum(qtd_gravada_destino), 0) AS gravados,\n",
+        "    round(avg(duracao_seg), 2) AS duracao_media_seg,\n",
+        "    round(100.0 * count_if(status = 'FAILED') / count(*), 2) AS taxa_falha_percentual\n",
+        "FROM mflix.control.control_ingestion_log\n",
+        "GROUP BY CAST(start_time AS DATE)\n",
+        "ORDER BY dia DESC"
+      ]
+    },
+    {
+      "name": "por_colecao",
+      "displayName": "Qualidade por coleção",
+      "queryLines": [
+        "WITH classified AS (\n",
+        "    SELECT *,\n",
+        "           row_number() OVER (PARTITION BY collection ORDER BY start_time DESC, _ingestion_id DESC) AS posicao\n",
+        "    FROM mflix.control.control_ingestion_log\n",
+        ")\n",
+        "SELECT\n",
+        "    collection AS colecao,\n",
+        "    CAST(max(start_time) AS STRING) AS ultima_execucao,\n",
+        "    max(CASE WHEN posicao = 1 THEN status END) AS ultimo_status,\n",
+        "    round(avg(duracao_seg), 2) AS duracao_media_seg,\n",
+        "    coalesce(sum(chaves_nulas_lote), 0) AS nulos_medidos,\n",
+        "    coalesce(sum(duplicados_lote), 0) AS duplicados_medidos,\n",
+        "    coalesce(sum(qtd_ausente_destino), 0) AS ausentes_medidos,\n",
+        "    count(qtd_preparada) AS lotes_com_metricas\n",
+        "FROM classified\n",
+        "GROUP BY collection\n",
+        "ORDER BY colecao"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "observabilidade",
+      "displayName": "Ingestão Mflix",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layout": [
+        {
+          "widget": {
+            "name": "lidos",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "resumo",
+                  "fields": [
+                    {
+                      "name": "lidos",
+                      "expression": "MAX(`lidos`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "lidos",
+                  "displayName": "Documentos lidos"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Documentos lidos"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "gravados",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "resumo",
+                  "fields": [
+                    {
+                      "name": "gravados",
+                      "expression": "MAX(`gravados`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "gravados",
+                  "displayName": "Documentos gravados"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Documentos gravados"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "duracao_media_seg",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "resumo",
+                  "fields": [
+                    {
+                      "name": "duracao_media_seg",
+                      "expression": "MAX(`duracao_media_seg`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "duracao_media_seg",
+                  "displayName": "Duração média (s)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Duração média (s)"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "taxa_falha_percentual",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "resumo",
+                  "fields": [
+                    {
+                      "name": "taxa_falha_percentual",
+                      "expression": "MAX(`taxa_falha_percentual`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "taxa_falha_percentual",
+                  "displayName": "Taxa de falha (%)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Taxa de falha (%)"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "volume_diario",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "volume_diario",
+                  "fields": [
+                    {
+                      "name": "dia",
+                      "expression": "`dia`"
+                    },
+                    {
+                      "name": "execucoes",
+                      "expression": "`execucoes`"
+                    },
+                    {
+                      "name": "lidos",
+                      "expression": "`lidos`"
+                    },
+                    {
+                      "name": "gravados",
+                      "expression": "`gravados`"
+                    },
+                    {
+                      "name": "duracao_media_seg",
+                      "expression": "`duracao_media_seg`"
+                    },
+                    {
+                      "name": "taxa_falha_percentual",
+                      "expression": "`taxa_falha_percentual`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "frame": {
+                "showTitle": true,
+                "title": "Volume por dia"
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "dia",
+                    "displayName": "Dia (UTC)",
+                    "title": "Dia (UTC)",
+                    "type": "string",
+                    "displayAs": "string",
+                    "visible": true,
+                    "order": 0,
+                    "alignContent": "left"
+                  },
+                  {
+                    "fieldName": "execucoes",
+                    "displayName": "Execuções",
+                    "title": "Execuções",
+                    "type": "integer",
+                    "displayAs": "number",
+                    "visible": true,
+                    "order": 1,
+                    "alignContent": "right"
+                  },
+                  {
+                    "fieldName": "lidos",
+                    "displayName": "Lidos",
+                    "title": "Lidos",
+                    "type": "integer",
+                    "displayAs": "number",
+                    "visible": true,
+                    "order": 2,
+                    "alignContent": "right"
+                  },
+                  {
+                    "fieldName": "gravados",
+                    "displayName": "Gravados",
+                    "title": "Gravados",
+                    "type": "integer",
+                    "displayAs": "number",
+                    "visible": true,
+                    "order": 3,
+                    "alignContent": "right"
+                  },
+                  {
+                    "fieldName": "duracao_media_seg",
+                    "displayName": "Média (s)",
+                    "title": "Média (s)",
+                    "type": "decimal",
+                    "displayAs": "number",
+                    "visible": true,
+                    "order": 4,
+                    "alignContent": "right"
+                  },
+                  {
+                    "fieldName": "taxa_falha_percentual",
+                    "displayName": "Falhas (%)",
+                    "title": "Falhas (%)",
+                    "type": "decimal",
+                    "displayAs": "number",
+                    "visible": true,
+                    "order": 5,
+                    "alignContent": "right"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "por_colecao",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "por_colecao",
+                  "fields": [
+                    {
+                      "name": "colecao",
+                      "expression": "`colecao`"
+                    },
+                    {
+                      "name": "ultima_execucao",
+                      "expression": "`ultima_execucao`"
+                    },
+                    {
+                      "name": "ultimo_status",
+                      "expression": "`ultimo_status`"
+                    },
+                    {
+                      "name": "duracao_media_seg",
+                      "expression": "`duracao_media_seg`"
+                    },
+                    {
+                      "name": "nulos_medidos",
+                      "expression": "`nulos_medidos`"
+                    },
+                    {
+                      "name": "duplicados_medidos",
+                      "expression": "`duplicados_medidos`"
+                    },
+                    {
+                      "name": "ausentes_medidos",
+                      "expression": "`ausentes_medidos`"
+                    },
+                    {
+                      "name": "lotes_com_metricas",
+                      "expression": "`lotes_com_metricas`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "frame": {
+                "showTitle": true,
+                "title": "Qualidade por coleção"
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "colecao",
+                    "displayName": "Coleção",
+                    "title": "Coleção",
+                    "type": "string",
+                    "displayAs": "string",
+                    "visible": true,
+                    "order": 0,
+                    "alignContent": "left"
+                  },
+                  {
+                    "fieldName": "ultima_execucao",
+                    "displayName": "Última execução (UTC)",
+                    "title": "Última execução (UTC)",
+                    "type": "string",
+                    "displayAs": "string",
+                    "visible": true,
+                    "order": 1,
+                    "alignContent": "left"
+                  },
+                  {
+                    "fieldName": "ultimo_status",
+                    "displayName": "Último status",
+                    "title": "Último status",
+                    "type": "string",
+                    "displayAs": "string",
+                    "visible": true,
+                    "order": 2,
+                    "alignContent": "left"
+                  },
+                  {
+                    "fieldName": "duracao_media_seg",
+                    "displayName": "Média (s)",
+                    "title": "Média (s)",
+                    "type": "decimal",
+                    "displayAs": "number",
+                    "visible": true,
+                    "order": 3,
+                    "alignContent": "right"
+                  },
+                  {
+                    "fieldName": "nulos_medidos",
+                    "displayName": "Chaves nulas",
+                    "title": "Chaves nulas",
+                    "type": "integer",
+                    "displayAs": "number",
+                    "visible": true,
+                    "order": 4,
+                    "alignContent": "right"
+                  },
+                  {
+                    "fieldName": "duplicados_medidos",
+                    "displayName": "Duplicados",
+                    "title": "Duplicados",
+                    "type": "integer",
+                    "displayAs": "number",
+                    "visible": true,
+                    "order": 5,
+                    "alignContent": "right"
+                  },
+                  {
+                    "fieldName": "ausentes_medidos",
+                    "displayName": "Ausentes",
+                    "title": "Ausentes",
+                    "type": "integer",
+                    "displayAs": "number",
+                    "visible": true,
+                    "order": 6,
+                    "alignContent": "right"
+                  },
+                  {
+                    "fieldName": "lotes_com_metricas",
+                    "displayName": "Lotes medidos",
+                    "title": "Lotes medidos",
+                    "type": "integer",
+                    "displayAs": "number",
+                    "visible": true,
+                    "order": 7,
+                    "alignContent": "right"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 6,
+            "height": 5
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+collection,load_type,watermark_inicial,watermark_final,qtd_lida_origem,qtd_gravada_destino,status,start_time
+comments,incremental,2026-12-15T05:37:06.000+00:00,2026-12-15T05:37:06.000+00:00,0,0,SUCCESS,2026-12-17T03:10:36.615Z

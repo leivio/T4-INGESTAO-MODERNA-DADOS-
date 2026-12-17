@@ -1,0 +1,14 @@
+bundle:
+  name: trabalho_final_t4
+
+include:
+  - resources/*.yml
+
+variables:
+  failure_email:
+    description: E-mail do responsável pelas notificações de falha.
+
+targets:
+  dev:
+    default: true
+    mode: development

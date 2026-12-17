@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "database": "sample_mflix",
+  "envelope": {
+    "_source_id": "non_null_canonical_extended_json",
+    "raw_json": "canonical_extended_json_object",
+    "document_key": "_id"
+  },
+  "schema_drift": "preserve_raw_document",
+  "invalid_record": "quarantine_and_fail_batch",
+  "collections": {
+    "movies": {
+      "mode": "full",
+      "watermark": null,
+      "optional_fields": {"title": "string", "year": "number|null", "cast": "array<string>", "genres": "array<string>", "imdb": "object", "tomatoes": "object"}
+    },
+    "comments": {
+      "mode": "incremental",
+      "watermark": {"field": "date", "type": "bson_date", "nullable": false},
+      "optional_fields": {"movie_id": "objectId", "text": "string"}
+    },
+    "users": {"mode": "full", "watermark": null, "optional_fields": {"name": "string", "email": "string"}},
+    "theaters": {"mode": "full", "watermark": null, "optional_fields": {"location": "object"}},
+    "sessions": {"mode": "full", "watermark": null, "optional_fields": {"user_id": "string"}},
+    "embedded_movies": {"mode": "full", "watermark": null, "optional_fields": {"title": "string", "plot_embedding": "array<number>"}}
+  }
+}

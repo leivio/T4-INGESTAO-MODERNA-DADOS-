@@ -20,6 +20,8 @@ else:
 
 # COMMAND ----------
 
+import os
+
 import requests
 
 instance = dbutils.notebook.entry_point.getDbutils().notebook().getContext().apiUrl().get()
@@ -29,7 +31,7 @@ headers = {"Authorization": f"Bearer {token}"}
 payload = {
     "scope": "conn-db",
     "key": "cnn-mongodb-sampleflix",
-    "string_value": "mongodb://root:Aluno%40082026@167.88.45.227:27017/?directConnection=true"
+    "string_value": os.environ["MONGODB_SAMPLE_URI"]
 }
 
 response = requests.post(f"{instance}/api/2.0/secrets/put", headers=headers, json=payload)

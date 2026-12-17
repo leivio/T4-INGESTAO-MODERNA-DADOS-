@@ -1,0 +1,33 @@
+resources:
+  jobs:
+    t4_ingestao:
+      name: T4 - Ingestão Mflix
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      schedule:
+        quartz_cron_expression: "0 0 8 * * ?"
+        timezone_id: America/Sao_Paulo
+        pause_status: PAUSED
+      email_notifications:
+        on_failure:
+          - ${var.failure_email}
+      tasks:
+        - task_key: ingestao_bronze
+          notebook_task:
+            notebook_path: ../notebooks/03_ingestao_bronze.ipynb
+          max_retries: 2
+          min_retry_interval_millis: 60000
+          timeout_seconds: 2400
+        - task_key: validacao_bronze
+          depends_on:
+            - task_key: ingestao_bronze
+          notebook_task:
+            notebook_path: ../notebooks/04_validacao_qualidade.ipynb
+          timeout_seconds: 1200
+        - task_key: silver_movies
+          depends_on:
+            - task_key: validacao_bronze
+          notebook_task:
+            notebook_path: ../notebooks/05_silver_movies.py
+          timeout_seconds: 1200
