@@ -1,0 +1,25 @@
+resources:
+  jobs:
+    implantacao_ingestao:
+      name: Ingestão moderna - Implantação
+      description: Prepara catálogo, schemas, Volume e valida o segredo MongoDB.
+      max_concurrent_runs: 1
+      environments:
+        - environment_key: ambiente_projeto
+          spec:
+            environment_version: "5"
+            dependencies:
+              - "pymongo>=4.18"
+              - "PyYAML>=6.0"
+              - "databricks-sdk>=0.30"
+      tasks:
+        - task_key: preparar_ambiente
+          environment_key: ambiente_projeto
+          notebook_task:
+            notebook_path: ../notebooks/00_preparar_ambiente.py
+        - task_key: validar_configuracao_segredos
+          depends_on:
+            - task_key: preparar_ambiente
+          environment_key: ambiente_projeto
+          notebook_task:
+            notebook_path: ../notebooks/01_configurar_segredos.py

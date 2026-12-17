@@ -1,0 +1,10 @@
+bundle:
+  name: ingestao_moderna_sample_mflix
+
+include:
+  - jobs/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true

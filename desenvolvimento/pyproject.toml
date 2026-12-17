@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ingestao-moderna-sample-mflix"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+  "PyYAML>=6.0",
+  "pymongo>=4.18",
+  "databricks-sdk>=0.30",
+]
+
+[project.optional-dependencies]
+teste = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
