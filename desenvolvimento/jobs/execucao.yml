@@ -1,0 +1,21 @@
+resources:
+  jobs:
+    execucao_ingestao:
+      name: Ingestão moderna - Execução
+      description: Executa a carga das coleções MongoDB para Landing e Bronze.
+      max_concurrent_runs: 1
+      environments:
+        - environment_key: ambiente_projeto
+          spec:
+            environment_version: "5"
+            dependencies:
+              - "pymongo>=4.18"
+              - "PyYAML>=6.0"
+              - "databricks-sdk>=0.30"
+      tasks:
+        - task_key: carregar_colecoes
+          environment_key: ambiente_projeto
+          notebook_task:
+            notebook_path: ../notebooks/02_executar_ingestao.py
+            base_parameters:
+              colecao: todas

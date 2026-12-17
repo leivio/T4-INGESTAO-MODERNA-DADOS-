@@ -1,0 +1,27 @@
+projeto:
+  nome: ingestao_moderna_sample_mflix
+  sistema_origem: mongodb
+  banco_dados: sample_mflix
+
+databricks:
+  catalogo: meucatalogo
+  esquema_bronze: bronze
+  esquema_quarentena: quarantine
+  caminho_volume_landing: /Volumes/meucatalogo/landing/files
+  caminho_base_bronze: dbfs:/tmp/sample_mflix/bronze
+  caminho_base_checkpoint: dbfs:/tmp/sample_mflix/checkpoints
+
+segredos:
+  escopo: conn-db
+  chave_uri_mongodb: cnn-mongodb-sampleflix
+
+ingestao:
+  tamanho_lote_padrao: 1000
+  tentativas: 3
+  atraso_inicial_segundos: 2
+  tolerancia_reconciliacao_percentual: 0.0
+  caminho_origem: mongodb_professor
+
+controle:
+  tabela: meucatalogo.bronze.control_ingestion_log
+  tabela_quarentena: meucatalogo.quarantine.invalid_documents

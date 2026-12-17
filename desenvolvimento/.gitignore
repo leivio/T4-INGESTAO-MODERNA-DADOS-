@@ -1,0 +1,32 @@
+# Credenciais e configurações locais
+.env
+.env.*
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Databricks e IDE
+.databricks/
+.idea/
+.vscode/
+
+# Acompanhamento local, specs e instruções de agentes de IA
+.local/
+.ai/
+.agents/
+.codex/
+AGENTS.md
+**/AGENTS.md
+specs/
+*.local.md
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
