@@ -1,0 +1,51 @@
+# =============================================================================
+# Configuração da pipeline de ingestão sample_mflix -> Bronze
+# NÃO coloque credenciais aqui. A URI do MongoDB vem do Databricks Secret
+# (scope/key abaixo), criado pelo notebook notebooks/00_criar_secrets.py.
+# =============================================================================
+
+pipeline:
+  nome: mflix_bronze_ingestion
+  versao: "1.0.0"
+
+origem:
+  tipo: mongodb
+  source_path: mongodb_atlas          # valor gravado em _source_path (R4)
+  database: sample_mflix              # default; pode ser sobrescrito por coleção
+  secret_scope: conn-db
+  secret_key: cnn-mongodb-sampleflix
+  conexao:                            # R2 - reuso de conexão / pool
+    max_pool_size: 10
+    server_selection_timeout_ms: 15000
+    connect_timeout_ms: 20000
+    socket_timeout_ms: 300000
+    app_name: unifor-mflix-ingestion
+  retry:                              # R2 - retry com backoff exponencial + jitter
+    max_tentativas: 5
+    backoff_base_seg: 2
+    backoff_max_seg: 60
+
+destino:
+  catalog: unifor                     # troque para o catálogo do seu workspace
+  schema_landing: landing
+  volume_landing: mflix               # /Volumes/<catalog>/landing/mflix
+  schema_bronze: bronze
+  volume_estado: pipeline_state       # checkpoints e schemas do Auto Loader
+  prefixo_tabela: mflix_              # <catalog>.bronze.mflix_<collection>
+  tabela_controle: control_ingestion_log
+  timezone: UTC
+
+extracao:
+  max_registros_por_arquivo: 25000    # R2 - evita small files na landing
+
+bronze:
+  max_files_per_trigger: 100
+  table_properties:                   # R2 - controle de tamanho de arquivos no destino
+    delta.autoOptimize.optimizeWrite: "true"
+    delta.autoOptimize.autoCompact: "true"
+
+qualidade:                            # R8 - limiares documentados no README
+  limiar_partial_pct: 0.0             # divergência de lote > 0%   -> PARTIAL
+  limiar_failed_pct: 1.0              # divergência de lote > 1%   -> FAILED
+  limiar_acumulado_pct: 0.5           # divergência acumulada > 0.5% -> PARTIAL
+  falhar_job_em_failed: true          # job termina com erro se algum lote = FAILED

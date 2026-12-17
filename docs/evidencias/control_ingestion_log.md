@@ -1,0 +1,8 @@
+|_ingestion_id|collection|load_type|watermark_inicial|watermark_final|qtd_lida_origem|qtd_gravada_destino|qtd_ignorada_idempotencia|qtd_ausente_destino|qtd_duplicada_lote|pct_nulos_source_id|qtd_total_origem|qtd_total_destino|divergencia_lote_pct|divergencia_acumulada_pct|start_time|end_time|duracao_seg|status|mensagem_erro|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|119a09bb-31e7-4ea0-a290-d23abca9ab28|comments|full|null|2026-12-15T05:37:06+00:00|50326|50326|0|0|0|0|50326|50326|0|0|2026-12-17T02:26:51.636+00:00|2026-12-17T02:27:52.748+00:00|61.112|SUCCESS|null|
+|119a09bb-31e7-4ea0-a290-d23abca9ab28|embedded_movies|full|null|null|1500|1500|0|0|0|0|1500|1500|0|0|2026-12-17T02:27:00.883+00:00|2026-12-17T02:28:47.590+00:00|106.707|SUCCESS|null|
+|119a09bb-31e7-4ea0-a290-d23abca9ab28|movies|full|null|2015-09-17 17:31:50.663000000|23539|23539|0|0|0|0|23539|23539|0|0|2026-12-17T02:26:40.200+00:00|2026-12-17T02:27:37.733+00:00|57.533|SUCCESS|null|
+|119a09bb-31e7-4ea0-a290-d23abca9ab28|sessions|full|null|null|1|1|0|0|0|0|1|1|0|0|2026-12-17T02:26:59.701+00:00|2026-12-17T02:28:34.077+00:00|94.376|SUCCESS|null|
+|119a09bb-31e7-4ea0-a290-d23abca9ab28|theaters|full|null|null|1564|1564|0|0|0|0|1564|1564|0|0|2026-12-17T02:26:58.188+00:00|2026-12-17T02:28:19.546+00:00|81.357|SUCCESS|null|
+|119a09bb-31e7-4ea0-a290-d23abca9ab28|users|full|null|null|185|185|0|0|0|0|185|185|0|0|2026-12-17T02:26:56.864+00:00|2026-12-17T02:28:06.133+00:00|69.269|SUCCESS|null|

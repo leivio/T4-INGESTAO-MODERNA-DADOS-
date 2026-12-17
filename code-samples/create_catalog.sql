@@ -15,9 +15,9 @@ create volume meu_catalog.landing.postgres
 
 -- COMMAND ----------
 
-neondb_owner
-npg_Aqh1cuyMzX8b
+-- <usuario removido - use secrets>
+-- <senha removida - use secrets>
 
 -- COMMAND ----------
 
--- postgresql://neondb_owner:SENHA@ep-bitter-voice-ax3yfhlz-pooler.c-4.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+-- postgresql://<usuario>:<senha>@<host>/<db>?sslmode=require&channel_binding=require

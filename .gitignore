@@ -1,0 +1,19 @@
+# credenciais / ambiente
+.env
+.env.*
+*.secret
+secrets/
+.databrickscfg
+
+# python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# IDE / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

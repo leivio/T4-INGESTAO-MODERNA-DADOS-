@@ -1,0 +1,53 @@
+{
+  "_comentario": "Parâmetros por coleção. Campos omitidos herdam de 'defaults'. 'destino' omitido => <catalog>.<schema_bronze>.<prefixo_tabela><collection>.",
+  "defaults": {
+    "modo_carga": "full",
+    "campo_watermark": null,
+    "tipo_watermark": null,
+    "batch_size": 2000,
+    "projection": null,
+    "ativo": true
+  },
+  "collections": [
+    {
+      "collection": "movies",
+      "modo_carga": "incremental",
+      "campo_watermark": "lastupdated",
+      "tipo_watermark": "string",
+      "batch_size": 1000,
+      "_justificativa": "lastupdated é string 'YYYY-MM-DD HH:MM:SS.nnnnnnnnn' (ordenação lexicográfica = cronológica)"
+    },
+    {
+      "collection": "comments",
+      "modo_carga": "incremental",
+      "campo_watermark": "date",
+      "tipo_watermark": "datetime",
+      "batch_size": 5000,
+      "_justificativa": "maior volume; date é ISODate nativo"
+    },
+    {
+      "collection": "users",
+      "modo_carga": "full",
+      "projection": { "password": 0 },
+      "_justificativa": "dimensão pequena; hash bcrypt removido por segurança"
+    },
+    {
+      "collection": "theaters",
+      "modo_carga": "full",
+      "_justificativa": "pequena e estável; GeoJSON preservado como struct"
+    },
+    {
+      "collection": "sessions",
+      "modo_carga": "full",
+      "projection": { "jwt": 0 },
+      "_justificativa": "pode estar vazia; token JWT removido por segurança"
+    },
+    {
+      "collection": "embedded_movies",
+      "modo_carga": "full",
+      "batch_size": 500,
+      "projection": { "plot_embedding": 0 },
+      "_justificativa": "plot_embedding ~12 KB/doc sem valor analítico na Bronze; batch menor para limitar memória"
+    }
+  ]
+}
